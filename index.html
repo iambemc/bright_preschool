@@ -1,0 +1,482 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Menu, 
+  X, 
+  BookOpen, 
+  Music, 
+  Scissors, 
+  Smile, 
+  Package, 
+  CheckCircle, 
+  Phone, 
+  Mail, 
+  Globe,
+  Calendar,
+  Heart,
+  CreditCard // Added for payment visual
+} from 'lucide-react';
+
+// --- CONFIGURATION: PASTE YOUR STRIPE LINKS HERE ---
+// 1. Go to your Stripe Dashboard -> Products -> Payment Links
+// 2. Create a link for each product (Curriculum Box, 2-Day Plan, etc.)
+// 3. Paste the "buy.stripe.com" URLs inside the quotes below.
+const PAYMENT_LINKS = {
+  curriculumBox: "https://buy.stripe.com/test_curriculumbox", // Replace with actual link
+  program2Day: "https://buy.stripe.com/test_2dayprogram",     // Replace with actual link
+  program3Day: "https://buy.stripe.com/test_3dayprogram",     // Replace with actual link
+  program4Day: "https://buy.stripe.com/test_4dayprogram",     // Replace with actual link
+};
+
+const BrightPathWebsite = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Handle scroll effect for navbar
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  const NavLink = ({ href, children, mobile = false }) => (
+    <a 
+      href={href} 
+      className={`${mobile 
+        ? 'block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50' 
+        : 'text-gray-700 hover:text-blue-600 font-medium transition-colors'}`}
+      onClick={() => mobile && setIsMenuOpen(false)}
+    >
+      {children}
+    </a>
+  );
+
+  const FeatureItem = ({ icon: Icon, text, color }) => (
+    <div className="flex items-start space-x-3 p-3 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+      <div className={`p-2 rounded-full ${color}`}>
+        <Icon size={20} className="text-white" />
+      </div>
+      <span className="text-gray-700 font-medium mt-1">{text}</span>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans">
+      {/* --- HEADER & NAVIGATION --- */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md py-2' : 'bg-white/95 backdrop-blur-sm py-3'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center">
+            {/* Logo Area */}
+            <div className="flex-shrink-0 flex items-center">
+              {/* INSTRUCTION: Replace the src below with your uploaded image URL.
+                  Example: src="https://postimg.cc/1fbL07qj" or the local path if in a project
+              */}
+              <img 
+                src="https://via.placeholder.com/200x60?text=Bright+Path+Logo" 
+                alt="Bright Path Virtual Academy" 
+                className="h-12 md:h-16 w-auto object-contain"
+              />
+            </div>
+
+            {/* Desktop Nav */}
+            <div className="hidden md:flex space-x-8 items-center">
+              <NavLink href="#home">Home</NavLink>
+              <NavLink href="#about">About</NavLink>
+              <NavLink href="#classes">Classes & Pricing</NavLink>
+              <NavLink href="#boxes">Curriculum Boxes</NavLink>
+              <NavLink href="#contact">Contact</NavLink>
+              <a href="#register" className="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-2 px-6 rounded-full transition-transform transform hover:scale-105 shadow-sm">
+                Register
+              </a>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <button onClick={toggleMenu} className="text-gray-600 hover:text-blue-600 p-2">
+                {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Nav Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+              <NavLink href="#home" mobile>Home</NavLink>
+              <NavLink href="#about" mobile>About</NavLink>
+              <NavLink href="#classes" mobile>Classes & Pricing</NavLink>
+              <NavLink href="#boxes" mobile>Curriculum Boxes</NavLink>
+              <NavLink href="#contact" mobile>Contact</NavLink>
+              <NavLink href="#register" mobile>Register for School</NavLink>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* --- HERO SECTION --- */}
+      <section id="home" className="pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
+        {/* ... existing code ... */}
+        {/* Decorative Background Blobs */}
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div className="absolute top-0 left-0 -ml-20 -mt-20 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="text-center md:text-left space-y-6">
+              <div className="inline-block bg-blue-100 text-blue-800 px-4 py-1 rounded-full text-sm font-semibold mb-2">
+                Online Preschool for Children Ages 3–5
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+                Welcome to <span className="text-blue-600">Bright Path</span> Virtual Academy
+              </h1>
+              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
+                A nurturing online preschool helping children get ready for kindergarten, build confidence, and have fun.
+              </p>
+              
+              {/* Busy Mom Hook */}
+              <div className="bg-white border-l-4 border-yellow-400 p-4 rounded-r-xl shadow-sm my-6">
+                <p className="text-gray-700 italic">
+                  "For the busy mom who wants the best: We give you back your time while giving your child a head start."
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a href="#register" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all transform hover:-translate-y-1">
+                  Register for Preschool
+                </a>
+                <a href="#about" className="bg-white hover:bg-gray-50 text-blue-600 border-2 border-blue-100 font-bold py-3 px-8 rounded-full transition-all">
+                  Learn More
+                </a>
+              </div>
+              
+              <div className="flex items-center justify-center md:justify-start gap-2 text-sm text-gray-500 pt-2">
+                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span>Enrollment Open for Fall 2025</span>
+              </div>
+            </div>
+
+            {/* Hero Image */}
+            <div className="relative">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                <img 
+                  src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                  alt="Happy child learning online" 
+                  className="w-full h-auto object-cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                  <p className="text-white font-bold flex items-center gap-2">
+                    <Package className="text-yellow-400" />
+                    Free Learning Box Included!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- ABOUT SECTION --- */}
+      <section id="about" className="py-16 bg-white">
+        {/* ... existing code ... */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">About Our Online Preschool</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              At Bright Path Virtual Academy, we believe every child deserves a strong start. Our program focuses on building early literacy, math readiness, social skills, creativity, and confidence—all from the comfort of home.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="relative">
+              <div className="absolute inset-0 bg-yellow-200 rounded-3xl transform -rotate-3 scale-105"></div>
+              <img 
+                src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                alt="Parent and child learning" 
+                className="relative rounded-3xl shadow-lg w-full h-full object-cover"
+              />
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-blue-900 mb-6">In every class, your child will enjoy:</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FeatureItem icon={Globe} text="Interactive live lessons" color="bg-blue-500" />
+                <FeatureItem icon={BookOpen} text="Learning letters & numbers" color="bg-yellow-500" />
+                <FeatureItem icon={Package} text="Hands-on box activities" color="bg-green-500" />
+                <FeatureItem icon={Smile} text="Story time & vocabulary" color="bg-purple-500" />
+                <FeatureItem icon={Music} text="Songs & movement" color="bg-red-500" />
+                <FeatureItem icon={Heart} text="Warm, encouraging teachers" color="bg-pink-500" />
+              </div>
+              
+              <div className="mt-8 bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                <p className="text-blue-800 font-medium text-center">
+                  "We keep our class sizes small so every child feels seen, supported, and excited to learn."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- THE LEARNING BOX (Included) --- */}
+      <section className="py-16 bg-blue-600 text-white relative overflow-hidden">
+        {/* ... existing code ... */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full opacity-50 transform translate-x-1/2 -translate-y-1/2"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="order-2 md:order-1">
+              <div className="inline-block bg-yellow-400 text-blue-900 font-bold px-4 py-1 rounded-full mb-4 shadow-lg">
+                Included FREE With Enrollment
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">The Bright Path Learning Box</h2>
+              <p className="text-blue-100 text-lg mb-6">
+                Every enrolled student receives a monthly box filled with everything your child needs for class. Your child will never fall behind because all materials arrive prepared and ready to use.
+              </p>
+              
+              <ul className="space-y-3 mb-8">
+                {['Craft materials', 'Weekly worksheets', 'Storybooks', 'Activity packs', 'Learning tools', 'Monthly surprises!'].map((item, index) => (
+                  <li key={index} className="flex items-center space-x-3">
+                    <CheckCircle className="text-yellow-400 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <a href="#register" className="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                Secure Your Box Today
+              </a>
+            </div>
+            
+            <div className="order-1 md:order-2 flex justify-center">
+              {/* Placeholder for Box Image */}
+              <div className="relative w-full max-w-md">
+                <div className="absolute inset-0 bg-white/20 rounded-full blur-2xl"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1606092195730-5d7b9af1ef4d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                  alt="Bright Path Learning Box contents" 
+                  className="relative rounded-2xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-300"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- CURRICULUM BOXES (Purchase Only) --- */}
+      <section id="boxes" className="py-16 bg-yellow-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-yellow-100">
+            <div className="grid md:grid-cols-2">
+              <div className="p-8 md:p-12 flex flex-col justify-center">
+                <span className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">No Enrollment Required</span>
+                <h2 className="text-3xl font-bold text-gray-900 mb-4">Curriculum Boxes For Purchase</h2>
+                <p className="text-gray-600 mb-6">
+                  Not ready to join the school yet? You can still give your child a fun learning experience! Each box is designed for children ages 3–5 and includes a full month of hands-on learning activities.
+                </p>
+                
+                <div className="bg-red-50 border border-red-100 rounded-xl p-4 mb-6 flex items-center space-x-4">
+                  <div className="bg-red-500 text-white font-bold rounded-full w-12 h-12 flex items-center justify-center text-sm shrink-0">
+                    -50%
+                  </div>
+                  <div>
+                    <p className="text-red-600 font-bold text-lg">Limited Time Offer</p>
+                    <p className="text-sm text-gray-600">Get your first box for half off!</p>
+                  </div>
+                </div>
+
+                {/* STRIPE PAYMENT BUTTON - CURRICULUM BOX */}
+                <a 
+                  href={PAYMENT_LINKS.curriculumBox}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-4 rounded-xl transition-colors shadow-md flex justify-center items-center gap-2 group"
+                >
+                  <Package size={20} className="group-hover:animate-bounce" />
+                  Buy a Curriculum Box - $49
+                </a>
+                <p className="text-xs text-center mt-3 text-gray-500">Secure payment via Stripe</p>
+              </div>
+              <div className="bg-yellow-100 h-64 md:h-auto relative overflow-hidden">
+                 <img 
+                  src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                  alt="Child opening curriculum box" 
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- CLASSES & PRICING --- */}
+      <section id="classes" className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Classes & Pricing</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              We offer flexible class schedules to meet the needs of busy families. Choose the plan that fits your lifestyle.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Plan 1 */}
+            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow relative group">
+              <h3 className="text-2xl font-bold text-gray-900">2-Day Program</h3>
+              <p className="text-gray-500 mt-2 mb-6">Perfect for getting started.</p>
+              <div className="text-4xl font-bold text-blue-600 mb-6">$129<span className="text-base text-gray-400 font-normal">/mo</span></div>
+              
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3 text-gray-600"><CheckCircle className="text-green-500 w-5 h-5 shrink-0" /> <span>Tue / Thu Classes</span></li>
+                <li className="flex items-start gap-3 text-gray-600"><CheckCircle className="text-green-500 w-5 h-5 shrink-0" /> <span>Free Learning Box</span></li>
+                <li className="flex items-start gap-3 text-gray-600"><CheckCircle className="text-green-500 w-5 h-5 shrink-0" /> <span>Live Teacher</span></li>
+              </ul>
+              
+              {/* STRIPE PAYMENT BUTTON - 2 DAY */}
+              <a 
+                href={PAYMENT_LINKS.program2Day}
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block w-full text-center py-3 rounded-xl border-2 border-blue-600 text-blue-600 font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors"
+              >
+                Select Plan
+              </a>
+            </div>
+
+            {/* Plan 2 (Highlight) */}
+            <div className="bg-blue-600 rounded-2xl shadow-xl p-8 transform md:-translate-y-4 relative">
+              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-yellow-400 text-blue-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                Most Popular
+              </div>
+              <h3 className="text-2xl font-bold text-white">3-Day Program</h3>
+              <p className="text-blue-200 mt-2 mb-6">Best balance for learning.</p>
+              <div className="text-4xl font-bold text-white mb-6">$169<span className="text-base text-blue-200 font-normal">/mo</span></div>
+              
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3 text-white"><CheckCircle className="text-yellow-400 w-5 h-5 shrink-0" /> <span>Mon / Wed / Fri</span></li>
+                <li className="flex items-start gap-3 text-white"><CheckCircle className="text-yellow-400 w-5 h-5 shrink-0" /> <span>Free Learning Box</span></li>
+                <li className="flex items-start gap-3 text-white"><CheckCircle className="text-yellow-400 w-5 h-5 shrink-0" /> <span>Live Teacher</span></li>
+                <li className="flex items-start gap-3 text-white"><CheckCircle className="text-yellow-400 w-5 h-5 shrink-0" /> <span>Access to Recordings</span></li>
+              </ul>
+              
+              {/* STRIPE PAYMENT BUTTON - 3 DAY */}
+              <a 
+                href={PAYMENT_LINKS.program3Day}
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block w-full text-center py-3 rounded-xl bg-white text-blue-600 font-bold hover:bg-gray-100 transition-colors"
+              >
+                Select Plan
+              </a>
+            </div>
+
+            {/* Plan 3 */}
+            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow group">
+              <h3 className="text-2xl font-bold text-gray-900">4-Day Program</h3>
+              <p className="text-gray-500 mt-2 mb-6">Maximum kindergarten readiness.</p>
+              <div className="text-4xl font-bold text-blue-600 mb-6">$199<span className="text-base text-gray-400 font-normal">/mo</span></div>
+              
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3 text-gray-600"><CheckCircle className="text-green-500 w-5 h-5 shrink-0" /> <span>Mon - Thu Classes</span></li>
+                <li className="flex items-start gap-3 text-gray-600"><CheckCircle className="text-green-500 w-5 h-5 shrink-0" /> <span>Free Learning Box</span></li>
+                <li className="flex items-start gap-3 text-gray-600"><CheckCircle className="text-green-500 w-5 h-5 shrink-0" /> <span>Live Teacher</span></li>
+                <li className="flex items-start gap-3 text-gray-600"><CheckCircle className="text-green-500 w-5 h-5 shrink-0" /> <span>1-on-1 Teacher Time</span></li>
+              </ul>
+              
+              {/* STRIPE PAYMENT BUTTON - 4 DAY */}
+              <a 
+                href={PAYMENT_LINKS.program4Day}
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block w-full text-center py-3 rounded-xl border-2 border-blue-600 text-blue-600 font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors"
+              >
+                Select Plan
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- READY TO ENROLL CTA --- */}
+      <section id="register" className="py-20 bg-gradient-to-r from-yellow-400 to-orange-400 text-center px-4">
+        {/* ... existing code ... */}
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 shadow-sm">Ready to Enroll?</h2>
+          <p className="text-xl text-white/90 mb-8 font-medium">
+            Give your child the Bright Path start they deserve. Spots fill up quickly!
+          </p>
+          <button className="bg-white text-orange-500 font-bold text-xl py-4 px-10 rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all">
+            Register for School
+          </button>
+        </div>
+      </section>
+
+      {/* --- FOOTER --- */}
+      <footer id="contact" className="bg-slate-900 text-slate-300 py-12">
+        {/* ... existing code ... */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-8">
+            
+            {/* Brand Info */}
+            <div>
+              <div className="flex items-center mb-4">
+                 {/* INSTRUCTION: Replace the src below with your uploaded image URL.
+                  The class "brightness-0 invert" makes the logo white for the footer.
+                  Remove those classes if you want the original colors.
+                */}
+                <img 
+                  src="https://via.placeholder.com/200x60?text=Bright+Path+Logo" 
+                  alt="Bright Path Virtual Academy" 
+                  className="h-12 w-auto object-contain brightness-0 invert opacity-90"
+                />
+              </div>
+              <p className="mb-6 text-slate-400">
+                Serving children ages 3–5 with engaging online preschool education. Building confidence, one lesson at a time.
+              </p>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h4 className="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+              <ul className="space-y-2">
+                <li><a href="#about" className="hover:text-white transition-colors">About Us</a></li>
+                <li><a href="#classes" className="hover:text-white transition-colors">Classes & Pricing</a></li>
+                <li><a href="#boxes" className="hover:text-white transition-colors">Curriculum Boxes</a></li>
+                <li><a href="#register" className="hover:text-white transition-colors">Enroll Now</a></li>
+              </ul>
+            </div>
+
+            {/* Contact Info */}
+            <div>
+              <h4 className="text-white font-bold mb-4 uppercase tracking-wider">Contact Us</h4>
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3">
+                  <Phone size={18} className="text-blue-400" />
+                  <span>562-841-0721</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Mail size={18} className="text-blue-400" />
+                  <span>hello@BrightPathVirtualAcademy.com</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Globe size={18} className="text-blue-400" />
+                  <span>BrightPathVirtualAcademy.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-slate-800 mt-12 pt-8 text-center text-sm text-slate-500">
+            &copy; {new Date().getFullYear()} Bright Path Virtual Academy. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default BrightPathWebsite;
+
+
